@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مافيا أونلاين</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Lalezar&display=swap">
+<style>
+:root{--bg:#ecd9bf;--card:#f8eedc;--ink:#3a2418;--mar:#8e1b2c;--gold:#e8b923;--grn:#1ea36a;--rope:#d6403a;--mut:#7a6150}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#f3e5cd 0,var(--bg) 70%) fixed;color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;font-weight:600;line-height:1.5;min-height:100vh}
+body.night{background:radial-gradient(ellipse at 50% 0,#5a3f4c 0,#3a2a36 75%) fixed}
+body.over{background:radial-gradient(ellipse at 50% 0,#f6dd93 0,#e9c565 75%) fixed}
+#app,#chat{max-width:460px;margin:0 auto;padding:8px 14px}
+h1{font-family:"Lalezar","Cairo",sans-serif;font-weight:400;font-size:44px;line-height:1.1;margin:14px 0 4px;text-align:center;color:var(--gold);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink)}
+h1::before{content:"";display:block;width:74px;height:26px;margin:0 auto 6px;border-radius:14px 14px 18px 18px/12px 12px 18px 18px;border:3px solid var(--ink);background:radial-gradient(circle at 30% 50%,#000 0 2px,#fff 3px 6px,transparent 7px),radial-gradient(circle at 70% 50%,#000 0 2px,#fff 3px 6px,transparent 7px),#1c1210}
+h1 small{display:block;font-family:"Cairo",sans-serif;font-size:12px;color:var(--ink);-webkit-text-stroke:0;text-shadow:none;letter-spacing:6px;font-weight:700}
+h2{font-family:"Lalezar","Cairo",sans-serif;font-weight:400;font-size:20px;margin:0 0 10px;color:var(--mar)}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:4px 4px 0 var(--ink)}
+input{width:100%;padding:12px;margin:4px 0 12px;border:3px solid var(--ink);border-radius:12px;background:#fffaf0;color:var(--ink);font:inherit;font-size:16px}
+input:focus{outline:3px solid var(--gold)}
+button{padding:11px 16px;margin:0;border:3px solid var(--ink);border-radius:12px;background:#fffaf0;color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+button.p{background:var(--mar);color:#fff6e6;width:100%}
+button.sel{background:var(--gold)}
+button:disabled{opacity:.45}
+button.g{background:none;border:none;box-shadow:none;color:var(--mut);font-size:13px;text-decoration:underline;padding:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m{color:var(--mut);font-size:13px;font-weight:600}
+.code{font-family:"Lalezar",sans-serif;font-size:38px;letter-spacing:10px;direction:ltr;text-align:center;color:var(--ink);background:var(--gold);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:0 6px;margin:8px 0 10px}
+.role{text-align:center;background:var(--mar);color:#fff6e6}
+.role .m{color:#f1cfb0}
+.rn{font-family:"Lalezar",sans-serif;font-size:34px;color:var(--gold);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;text-shadow:2px 2px 0 var(--ink)}
+.big{font-family:"Lalezar",sans-serif;font-size:21px;color:var(--ink);margin:2px 0 12px}
+.mem{display:flex;align-items:center;gap:10px;padding:5px 0}
+.mem.dead{opacity:.45}.mem.dead .mn{text-decoration:line-through}
+.mn{flex:1;font-size:16px}
+.av{width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;flex:none}
+.av.sm{width:34px;height:34px;font-size:14px}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:#b9a68f}.dot.on{background:var(--grn)}
+hr{border:0;border-top:3px dashed var(--ink);opacity:.3;margin:14px 0}
+details summary{cursor:pointer;color:var(--mut);font-size:14px}
+#msgs{max-height:240px;overflow-y:auto;margin-bottom:10px}
+.mm{display:flex;gap:10px;padding:4px 0}.mm b{font-size:15px}.mm div div{font-size:15px;font-weight:600;word-break:break-word}
+.mm.mf b::after{content:" · المافيا";color:var(--rope);font-size:12px}
+.mm.dd b::after{content:" · أموات";color:var(--mut);font-size:12px}
+.row{display:flex;gap:8px}.row input{margin:0}.row button{width:auto}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="chat" hidden>
+  <div class="card">
+    <h2>الشات <span class="m" id="chl"></span></h2>
+    <div id="msgs"></div>
+    <div class="row"><input id="ci" maxlength="200" placeholder="اكتب رسالة…"><button class="p" id="cs">إرسال</button></div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id),root=$('app');
+function h(t,a,...c){const e=document.createElement(t);for(const k in a||{}){if(k==='onclick')e.onclick=a[k];else if(k==='class')e.className=a[k];else if(a[k]!==null)e.setAttribute(k,a[k])}for(const x of c.flat())if(x!=null&&x!==false)e.append(x.nodeType?x:document.createTextNode(x));return e}
+const RN={mafia:'مافيا 🔪',doctor:'طبيب 💉',detective:'محقق 🔍',villager:'مواطن 🏘️'};
+let st=null,ses=null,es=null;
+const ls={get(){try{return JSON.parse(localStorage.getItem('mf2')||'null')}catch(e){return null}},set(v){try{v?localStorage.setItem('mf2',JSON.stringify(v)):localStorage.removeItem('mf2')}catch(e){}}};
+async function api(p,b){const r=await fetch('/api/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw new Error(j.error||'خطأ');return j}
+const send=(type,target,text)=>api('action',{code:ses.code,pid:ses.pid,type,target,text}).catch(e=>alert(e.message));
+
+function home(msg){
+  const q=new URLSearchParams(location.search).get('room')||'';
+  const n=h('input',{placeholder:'اسمك',maxlength:'16'}),c=h('input',{placeholder:'رمز الغرفة',maxlength:'4',style:'direction:ltr;text-transform:uppercase'});
+  c.value=q;const er=h('div',{class:'m'},msg||'');
+  const go=async cr=>{const name=n.value.trim();if(!name){er.textContent='اكتب اسمك أول.';return}
+    try{const j=cr?await api('create',{name}):await api('join',{name,code:c.value.trim()});connect({code:j.code,pid:j.pid})}catch(e){er.textContent=e.message}};
+  $('chat').hidden=true;
+  root.replaceChildren(h('h1',{},'مافيا',h('small',{},'MAFIA')),h('div',{class:'card'},n,h('button',{class:'p',onclick:()=>go(true)},'إنشاء غرفة جديدة'),h('hr'),c,h('button',{class:'p',style:'background:#1b1b1e;border-color:var(--bd)',onclick:()=>go(false)},'دخول غرفة'),er),h('div',{class:'m'},'يلزم 4 لاعبين على الأقل. أنشئ غرفة وأرسل رابط الصفحة مع الرمز لأصحابك.'));
+}
+function connect(s){
+  ses=s;ls.set(s);if(es)es.close();
+  es=new EventSource('/api/events?code='+s.code+'&pid='+s.pid);
+  es.onmessage=e=>{st=JSON.parse(e.data);render()};
+  es.onerror=()=>{if(es.readyState===2){ls.set(null);home('انقطع الاتصال بالغرفة.')}};
+}
+const col=n=>{let x=0;for(const c of n)x=(x*31+c.charCodeAt(0))%360;return 'hsl('+x+',55%,45%)'};
+const nm=id=>(st.players.find(p=>p.id===id)||{}).name||'؟';
+
+function targets(list,label,type){
+  return h('div',{},h('div',{class:'big'},label),h('div',{class:'grid'},list.map(p=>h('button',{class:st.you.pick===p.id?'sel':'',onclick:()=>send(type,p.id)},p.name))))
+}
+function render(){
+  const y=st.you,al=st.players.filter(p=>p.alive),isHost=st.host===y.id;
+  const o=[h('h1',{},'مافيا',h('small',{},'MAFIA')),h('div',{class:'m'},'رمز الغرفة'),h('div',{class:'code'},st.code),
+    h('div',{style:'text-align:center'},h('button',{class:'g',onclick:()=>{const u=location.origin+'/?room='+st.code;navigator.clipboard?navigator.clipboard.writeText(u).then(()=>alert('تم نسخ الرابط')):prompt('انسخ الرابط',u)}},'نسخ رابط الدعوة'))];
+  const pl=h('div',{class:'card'},h('h2',{},'اللاعبون — '+st.players.length),st.players.map(p=>h('div',{class:'mem'+(p.alive?'':' dead')},h('span',{class:'av',style:'background:'+col(p.name)},p.name[0]),h('span',{class:'mn'},p.name+(p.id===st.host?' 👑':'')+(p.id===y.id?' (أنت)':'')+(st.phase==='over'&&p.role?' — '+RN[p.role]:'')),h('span',{class:'dot'+(p.on?' on':'')}))));
+  if(st.phase==='lobby'){
+    o.push(pl,isHost?h('div',{},h('button',{class:'p',disabled:st.players.length<4?'':null,onclick:()=>send('start')},'ابدأ اللعبة'),st.players.length<4?h('div',{class:'m'},'تحتاج 4 لاعبين على الأقل.'):null):h('div',{class:'m'},'ننتظر المضيف يبدأ اللعبة…'));
+  }else{
+    o.push(h('div',{class:'card role'},h('div',{class:'m'},'هويتك السرية'),h('div',{class:'rn'},RN[y.role]),!y.alive?h('div',{},'أنت ميت 💀 تقدر تتفرج وتسولف مع الأموات.'):null,y.role==='mafia'&&y.mates.length?h('div',{class:'m'},'زملاؤك: '+y.mates.join('، ')):null));
+    const prog=st.prog?h('div',{class:'m'},'اكتمل '+st.prog.done+' من '+st.prog.total):null;
+    const force=isHost&&st.phase!=='over'?h('button',{onclick:()=>confirm('تجاوز اللاعبين اللي ما ردوا؟')&&send('force')},'⏭️ تجاوز المنتظرين'):null;
+    if(st.phase==='night'){
+      let box=h('div',{},'🌙 الليل… ناموا جميعاً.');
+      if(y.alive&&y.role==='mafia')box=targets(al.filter(p=>p.id!==y.id&&!y.mates.includes(p.name)),'اختر ضحية الليلة','night');
+      else if(y.alive&&y.role==='doctor')box=targets(al,'اختر من تحميه','night');
+      else if(y.alive&&y.role==='detective')box=targets(al.filter(p=>p.id!==y.id),'اختر من تحقق فيه','night');
+      o.push(h('div',{class:'card'},h('h2',{},'الليلة '+st.round),box,prog,force));
+    }else if(st.phase==='day'){
+      o.push(h('div',{class:'card'},h('h2',{},'النهار '+st.round),h('div',{},st.log[st.log.length-1]||''),
+        st.invest?h('div',{},'🔍 تحقيقك: '+st.invest.name+(st.invest.mafia?' من المافيا!':' ما هو مافيا.')):null,
+        h('div',{class:'m'},'ناقشوا في الشات ثم صوّتوا (تقدر تغيّر صوتك قبل ما يكتمل).'),
+        y.alive?targets(al.filter(p=>p.id!==y.id),'صوّت لطرد لاعب','vote'):null,prog,force));
+    }else{
+      o.push(h('div',{class:'card'},h('h2',{},st.winner==='town'?'🎉 فاز المواطنون!':'😈 فازت المافيا!'),isHost?h('button',{class:'p',onclick:()=>send('restart')},'جولة جديدة'):h('div',{class:'m'},'المضيف يبدأ جولة جديدة.')));
+    }
+    o.push(pl);
+    if(st.log.length)o.push(h('details',{class:'card'},h('summary',{},'سجل الأحداث'),st.log.map(l=>h('div',{class:'m'},l))));
+  }
+  document.body.className=st.phase;
+  root.replaceChildren(...o);
+  // chat
+  $('chat').hidden=false;
+  const m=$('msgs'),bottom=m.scrollTop+m.clientHeight>=m.scrollHeight-30;
+  m.replaceChildren(...st.chat.map(c=>h('div',{class:'mm '+(c.ch==='mafia'?'mf':c.ch==='dead'?'dd':'')},h('span',{class:'av sm',style:'background:'+col(c.from)},c.from[0]),h('div',{},h('b',{},c.from),h('div',{},c.text)))));
+  if(bottom)m.scrollTop=m.scrollHeight;
+  const can=st.phase==='night'?(y.alive&&y.role==='mafia'):true;
+  $('ci').disabled=!can;$('cs').disabled=!can;
+  $('chl').textContent=st.phase==='night'?(can?'(سري للمافيا)':'(مقفل بالليل)'):(st.phase==='day'&&!y.alive?'(للأموات)':'');
+}
+function sendChat(){const i=$('ci'),t=i.value.trim();if(!t)return;i.value='';send('chat',null,t)}
+$('cs').onclick=sendChat;$('ci').onkeydown=e=>{if(e.key==='Enter')sendChat()};
+
+(async()=>{const s=ls.get();if(s){try{await api('join',{code:s.code,pid:s.pid});return connect(s)}catch(e){ls.set(null)}}home()})();
+</script>
+</body>
+</html>
